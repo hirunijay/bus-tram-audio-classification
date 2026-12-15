@@ -23,12 +23,8 @@ from sklearn.svm import SVC
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score
-)
+from sklearn.metrics import (accuracy_score, precision_score,
+                             recall_score,f1_score)
 
 #Converting the audio samples to .wav
 
@@ -290,44 +286,52 @@ def plot_spectrogram(sample_1, sample_2, title_1, title_2, x_label, y_label):
 #%%
 #Comparing different features by plotting example audiofiles
 
-bus_exmpl, sr_1 = librosa.load("../data/normalized/bus/Bussi6.wav", sr=None)
-tram_exmpl, sr_2 = librosa.load("../data/normalized/tram/Ratikka4.wav", sr=None)
+bus_exmpl, sr_1 = librosa.load("../data/normalized/bus/Bussi6.wav",
+                               sr=None)
+tram_exmpl, sr_2 = librosa.load("../data/normalized/tram/Ratikka4.wav",
+                                sr=None)
 
 #MFCC
 bus_mfcc = librosa.feature.mfcc(y=bus_exmpl, sr=sr_1, n_mfcc=13)
 tram_mfcc = librosa.feature.mfcc(y=tram_exmpl, sr=sr_2, n_mfcc=13)
 
-plot_spectrogram(bus_mfcc, tram_mfcc, "Bus MFCC", "Tram MFCC", "Time", "MFCC coefficient")
+plot_spectrogram(bus_mfcc, tram_mfcc, "Bus MFCC", "Tram MFCC",
+                 "Time", "MFCC coefficient")
 
 #Zero crossing rate
 bus_zcr = librosa.feature.zero_crossing_rate(bus_exmpl)[0]
 tram_zcr = librosa.feature.zero_crossing_rate(tram_exmpl)[0]
 
-plot_figure(bus_zcr, tram_zcr, "Bus ZCR", "Tram ZCR", "Time", "Zero crossing rate")
+plot_figure(bus_zcr, tram_zcr, "Bus ZCR", "Tram ZCR",
+            "Time", "Zero crossing rate")
 
 #RMS
 bus_rms = librosa.feature.rms(y=bus_exmpl)[0]
 tram_rms = librosa.feature.rms(y=tram_exmpl)[0]
 
-plot_figure(bus_rms, tram_rms, "Bus RMS", "Tram RMS", "Time", "RMS energy")
+plot_figure(bus_rms, tram_rms, "Bus RMS", "Tram RMS",
+            "Time", "RMS energy")
 
 #Spectral centroid
 bus_centroid = librosa.feature.spectral_centroid(y=bus_exmpl)[0]
 tram_centroid = librosa.feature.spectral_centroid(y=tram_exmpl)[0]
 
-plot_figure(bus_centroid, tram_centroid, "Bus", "Tram", "Time", "Spectral centroid")
+plot_figure(bus_centroid, tram_centroid, "Bus", "Tram",
+            "Time", "Spectral centroid")
 
 #Spectral rollof
 bus_rolloff = librosa.feature.spectral_rolloff(y=bus_exmpl,sr=22050)[0]
 tram_rolloff = librosa.feature.spectral_rolloff(y=tram_exmpl,sr=22050)[0]
 
-plot_figure(bus_rolloff, tram_rolloff, "Bus", "Tram", "Time", "Spectral rolloff")
+plot_figure(bus_rolloff, tram_rolloff, "Bus", "Tram",
+            "Time", "Spectral rolloff")
 
 #Spectral bandwidth
 bus_bandwidth = librosa.feature.spectral_bandwidth(y=bus_exmpl,sr=22050)[0]
 tram_bandwidth = librosa.feature.spectral_bandwidth(y=tram_exmpl,sr=22050)[0]
 
-plot_figure(bus_bandwidth, tram_bandwidth, "Bus", "Tram", "Time", "Spectral bandwidth")
+plot_figure(bus_bandwidth, tram_bandwidth, "Bus", "Tram",
+            "Time", "Spectral bandwidth")
 
 #Feature extraction function
 
@@ -536,16 +540,8 @@ y_val_pred_logreg = logreg_model.predict(X_val_scaled)
 
 print("Logistic Regression validation accuracy:",
       accuracy_score(y_val, y_val_pred_logreg))
-#%%
-# compare all 3 models
 
-import pandas as pd
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score
-)
+# compare all 3 models
 
 # Predictions from all three models
 predictions = {
@@ -577,8 +573,6 @@ for model_name, y_pred in predictions.items():
 results_df = pd.DataFrame(results)
 
 display(results_df.round(3))
-#%%
-import matplotlib.pyplot as plt
 
 results_df.set_index("Model")[
     ["Accuracy", "Precision", "Recall", "F1-score"]
